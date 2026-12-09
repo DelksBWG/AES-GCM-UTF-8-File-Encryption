@@ -9,7 +9,6 @@ import javax.crypto.spec.SecretKeySpec;
 
 import java.security.SecureRandom; //classe para criar n�meros pseudo-rand�micos
 import java.util.Base64;
-import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -56,14 +55,13 @@ public static byte[] StringParaByte(String byteString) throws UnsupportedEncodin
 		return byteArray;
 }
 public static String FileParaString(FileInputStream fis, String encoding ) throws IOException { //para ler o arquivo e alterar ele
-		   try( BufferedReader br =
-		           new BufferedReader( new InputStreamReader(fis, encoding )))
+		   try( InputStreamReader reader = new InputStreamReader(fis, encoding ))
 		   {
 		      StringBuilder sb = new StringBuilder();
-		      String line;
-		      while(( line = br.readLine()) != null ) {
-		         sb.append( line );
-		         sb.append( '\n' );
+		      char[] buffer = new char[4096];
+		      int count;
+		      while(( count = reader.read(buffer)) != -1 ) {
+		         sb.append(buffer, 0, count);
 		      }
 		      return sb.toString();
 		   }
